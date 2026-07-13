@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+  <rect width="600" height="400" fill="#F0FDF4" rx="20"/>
+  <!-- Central Brain/Node -->
+  <circle cx="300" cy="180" r="50" fill="#2563EB" opacity="0.1"/>
+  <circle cx="300" cy="180" r="30" fill="#2563EB"/>
+  <path d="M290 175 C290 165 295 160 300 160 C305 160 310 165 310 175 C310 185 300 195 300 195 C300 195 290 185 290 175 Z M295 180 L305 180 M300 175 L300 190" stroke="#ffffff" stroke-width="2" fill="none"/>
+  
+  <!-- Connection Lines -->
+  <line x1="270" y1="180" x2="150" y2="150" stroke="#22C55E" stroke-width="2" stroke-dasharray="5,5"/>
+  <line x1="330" y1="180" x2="450" y2="150" stroke="#22C55E" stroke-width="2" stroke-dasharray="5,5"/>
+  <line x1="300" y1="210" x2="300" y2="310" stroke="#22C55E" stroke-width="2" stroke-dasharray="5,5"/>
+  <line x1="280" y1="200" x2="150" y2="300" stroke="#22C55E" stroke-width="2" stroke-dasharray="5,5"/>
+  <line x1="320" y1="200" x2="450" y2="300" stroke="#22C55E" stroke-width="2" stroke-dasharray="5,5"/>
+
+  <!-- People Nodes -->
+  <circle cx="150" cy="140" r="25" fill="#F97316"/>
+  <circle cx="450" cy="140" r="25" fill="#8B5CF6"/>
+  <circle cx="300" cy="320" r="25" fill="#EF4444"/>
+  <circle cx="140" cy="310" r="25" fill="#14B8A6"/>
+  <circle cx="460" cy="310" r="25" fill="#EAB308"/>
+</svg>

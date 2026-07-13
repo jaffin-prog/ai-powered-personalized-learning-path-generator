@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+  <rect width="600" height="400" fill="#EFF6FF" rx="20"/>
+  <!-- Desk -->
+  <path d="M100 300 L500 300 L520 320 L80 320 Z" fill="#94A3B8"/>
+  <!-- Monitor -->
+  <rect x="200" y="140" width="200" height="150" rx="10" fill="#1E293B"/>
+  <rect x="210" y="150" width="180" height="120" rx="5" fill="#2563EB"/>
+  <!-- Code lines on screen -->
+  <rect x="220" y="170" width="60" height="5" rx="2" fill="#ffffff" opacity="0.8"/>
+  <rect x="220" y="185" width="100" height="5" rx="2" fill="#22C55E" opacity="0.8"/>
+  <rect x="220" y="200" width="80" height="5" rx="2" fill="#f59e0b" opacity="0.8"/>
+  <rect x="220" y="215" width="120" height="5" rx="2" fill="#ffffff" opacity="0.5"/>
+  <rect x="220" y="230" width="90" height="5" rx="2" fill="#22C55E" opacity="0.5"/>
+  <!-- Monitor Stand -->
+  <rect x="280" y="290" width="40" height="10" fill="#64748B"/>
+  <!-- Person (Abstract) -->
+  <circle cx="350" cy="100" r="30" fill="#F97316"/>
+  <path d="M320 130 L380 130 L390 200 L310 200 Z" fill="#2563EB"/>
+  <!-- Floating UI Elements -->
+  <rect x="50" y="100" width="80" height="50" rx="8" fill="#ffffff" filter="drop-shadow(0 4px 6px rgba(0,0,0,0.1))"/>
+  <rect x="60" y="115" width="40" height="4" rx="2" fill="#CBD5E1"/>
+  <rect x="60" y="125" width="60" height="4" rx="2" fill="#CBD5E1"/>
+  <circle cx="120" cy="115" r="8" fill="#22C55E"/>
+  
+  <rect x="470" y="80" width="90" height="60" rx="8" fill="#ffffff" filter="drop-shadow(0 4px 6px rgba(0,0,0,0.1))"/>
+  <path d="M485 110 L510 95 L535 110 L510 125 Z" fill="none" stroke="#2563EB" stroke-width="2"/>
+  
+  <circle cx="100" cy="220" r="15" fill="#22C55E" opacity="0.2"/>
+  <circle cx="500" cy="200" r="20" fill="#2563EB" opacity="0.2"/>
+  <path d="M450 250 L470 250 M460 240 L460 260" stroke="#F97316" stroke-width="3" stroke-linecap="round"/>
+</svg>

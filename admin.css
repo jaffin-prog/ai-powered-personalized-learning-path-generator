@@ -1,0 +1,4 @@
+/* admin.css */
+.table thead th { background: rgba(37, 99, 235, 0.1); color: var(--primary); border: none; }
+.table tbody tr { border-bottom: 1px solid var(--glass-border); }
+.action-btn { padding: 2px 6px; margin: 0 2px; font-size: 0.9rem; }

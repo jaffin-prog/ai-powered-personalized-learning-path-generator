@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Resources - LearnPath AI</title>
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="index.html" class="logo"><i class="fas fa-brain me-2"></i>LearnPath AI</a>
+            <button class="btn btn-link text-white sidebar-close d-lg-none" id="sidebar-close"><i class="fas fa-times"></i></button>
+        </div>
+        <nav class="sidebar-nav">
+            <ul class="nav flex-column">
+                <li class="nav-item"><a class="nav-link" href="dashboard.html"><i class="fas fa-tachometer-alt me-2"></i>Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" href="profile.html"><i class="fas fa-user me-2"></i>Profile</a></li>
+                <li class="nav-item"><a class="nav-link" href="assessment.html"><i class="fas fa-clipboard-check me-2"></i>Assessment</a></li>
+                <li class="nav-item"><a class="nav-link" href="learning-path.html"><i class="fas fa-route me-2"></i>Learning Path</a></li>
+                <li class="nav-item"><a class="nav-link active" href="resources.html"><i class="fas fa-book me-2"></i>Resources</a></li>
+                <li class="nav-item"><a class="nav-link" href="progress.html"><i class="fas fa-chart-line me-2"></i>Progress</a></li>
+                <li class="nav-item"><a class="nav-link" href="settings.html"><i class="fas fa-cog me-2"></i>Settings</a></li>
+                <li class="nav-item mt-auto"><a class="nav-link" href="admin.html"><i class="fas fa-shield-alt me-2"></i>Admin Panel</a></li>
+                <li class="nav-item"><a class="nav-link" href="#" id="logout-btn"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="main-content">
+        <nav class="top-navbar">
+            <div class="d-flex align-items-center">
+                <button class="btn btn-link text-dark me-3 d-lg-none" id="sidebar-toggle"><i class="fas fa-bars"></i></button>
+                <h4 class="mb-0">Learning Resources</h4>
+            </div>
+            <div class="d-flex align-items-center">
+                <div class="theme-toggle me-3"><i class="fas fa-moon" id="theme-icon"></i></div>
+                <div class="notification me-3"><i class="fas fa-bell"></i><span class="notification-badge">3</span></div>
+                <div class="user-dropdown">
+                    <div class="dropdown">
+                        <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle" id="userDropdown" data-bs-toggle="dropdown">
+                            <div class="user-avatar me-2"><i class="fas fa-user"></i></div>
+                            <span class="d-none d-md-inline" id="user-name">John Doe</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="profile.html">Profile</a></li>
+                            <li><a class="dropdown-item" href="settings.html">Settings</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" id="logout-dropdown">Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <div class="content-container">
+            <!-- Search and Filters -->
+            <div class="card dashboard-card mb-4">
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-5">
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-search"></i></span>
+                                <input type="text" class="form-control" id="search-resources" placeholder="Search resources...">
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <select class="form-select" id="filter-category">
+                                <option value="">All Categories</option>
+                                <option value="HTML">HTML</option>
+                                <option value="CSS">CSS</option>
+                                <option value="JavaScript">JavaScript</option>
+                                <option value="React">React</option>
+                                <option value="Node.js">Node.js</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <select class="form-select" id="filter-type">
+                                <option value="">All Types</option>
+                                <option value="Video">Video</option>
+                                <option value="Article">Article</option>
+                                <option value="Tutorial">Tutorial</option>
+                                <option value="PDF">PDF</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <select class="form-select" id="filter-difficulty">
+                                <option value="">All Levels</option>
+                                <option value="Beginner">Beginner</option>
+                                <option value="Intermediate">Intermediate</option>
+                                <option value="Advanced">Advanced</option>
+                            </select>
+                        </div>
+                        <div class="col-md-1">
+                            <button class="btn btn-outline-secondary w-100" id="clear-filters"><i class="fas fa-times"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resource Grid -->
+            <div class="row" id="resources-grid">
+                <!-- Populated by JS -->
+            </div>
+
+            <!-- Pagination -->
+            <nav class="mt-4" id="pagination-container">
+                <ul class="pagination justify-content-center" id="pagination">
+                    <!-- Populated by JS -->
+                </ul>
+            </nav>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/resources.js"></script>
+</body>
+</html>

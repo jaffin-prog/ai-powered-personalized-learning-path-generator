@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Path - LearnPath AI</title>
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="index.html" class="logo">
+                <i class="fas fa-brain me-2"></i>LearnPath AI
+            </a>
+            <button class="btn btn-link text-white sidebar-close d-lg-none" id="sidebar-close">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <nav class="sidebar-nav">
+            <ul class="nav flex-column">
+                <li class="nav-item">
+                    <a class="nav-link" href="dashboard.html">
+                        <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="profile.html">
+                        <i class="fas fa-user me-2"></i>Profile
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="assessment.html">
+                        <i class="fas fa-clipboard-check me-2"></i>Assessment
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="learning-path.html">
+                        <i class="fas fa-route me-2"></i>Learning Path
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="resources.html">
+                        <i class="fas fa-book me-2"></i>Resources
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="progress.html">
+                        <i class="fas fa-chart-line me-2"></i>Progress
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="settings.html">
+                        <i class="fas fa-cog me-2"></i>Settings
+                    </a>
+                </li>
+                <li class="nav-item mt-auto">
+                    <a class="nav-link" href="admin.html">
+                        <i class="fas fa-shield-alt me-2"></i>Admin Panel
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" id="logout-btn">
+                        <i class="fas fa-sign-out-alt me-2"></i>Logout
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="main-content">
+        <!-- Top Navbar -->
+        <nav class="top-navbar">
+            <div class="d-flex align-items-center">
+                <button class="btn btn-link text-dark me-3 d-lg-none" id="sidebar-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h4 class="mb-0">Learning Path</h4>
+            </div>
+            <div class="d-flex align-items-center">
+                <div class="theme-toggle me-3">
+                    <i class="fas fa-moon" id="theme-icon"></i>
+                </div>
+                <div class="notification me-3">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </div>
+                <div class="user-dropdown">
+                    <div class="dropdown">
+                        <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle" id="userDropdown" data-bs-toggle="dropdown">
+                            <div class="user-avatar me-2">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <span class="d-none d-md-inline" id="user-name">John Doe</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="profile.html">Profile</a></li>
+                            <li><a class="dropdown-item" href="settings.html">Settings</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" id="logout-dropdown">Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Learning Path Content -->
+        <div class="content-container">
+            <!-- Path Header -->
+            <div class="path-header mb-4">
+                <div class="row">
+                    <div class="col-md-8">
+                        <h2>Web Development Learning Path</h2>
+                        <p class="text-muted">Personalized based on your assessment results and learning goals</p>
+                        <div class="path-meta">
+                            <span class="me-3"><i class="fas fa-clock me-1"></i>Estimated 6 months</span>
+                            <span class="me-3"><i class="fas fa-layer-group me-1"></i>8 Modules</span>
+                            <span><i class="fas fa-signal me-1"></i>Intermediate Level</span>
+                        </div>
+                    </div>
+                    <div class="col-md-4 text-md-end">
+                        <div class="overall-progress">
+                            <div class="circular-progress" id="overall-progress">
+                                <span class="progress-value">25%</span>
+                            </div>
+                            <p>Overall Progress</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Learning Path Modules -->
+            <div class="learning-path-modules">
+                <div class="path-module mb-4">
+                    <div class="module-header" data-bs-toggle="collapse" data-bs-target="#module1">
+                        <div class="d-flex align-items-center">
+                            <div class="module-number completed">1</div>
+                            <div class="module-info">
+                                <h5>HTML Fundamentals</h5>
+                                <p>Learn the building blocks of web pages</p>
+                            </div>
+                        </div>
+                        <div class="module-status">
+                            <span class="badge bg-success">Completed</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    <div class="collapse show" id="module1">
+                        <div class="module-content">
+                            <div class="module-progress mb-3">
+                                <div class="progress">
+                                    <div class="progress-bar bg-success" style="width: 100%"></div>
+                                </div>
+                                <small class="text-muted">5/5 lessons completed</small>
+                            </div>
+                            <div class="lesson-list">
+                                <div class="lesson-item completed">
+                                    <div class="lesson-icon"><i class="fas fa-check-circle text-success"></i></div>
+                                    <div class="lesson-info">
+                                        <h6>Introduction to HTML</h6>
+                                        <small>15 min • Video</small>
+                                    </div>
+                                    <div class="lesson-actions">
+                                        <a href="resources.html" class="btn btn-sm btn-outline-primary">Review</a>
+                                    </div>
+                                </div>
+                                <div class="lesson-item completed">
+                                    <div class="lesson-icon"><i class="fas fa-check-circle text-success"></i></div>
+                                    <div class="lesson-info">
+                                        <h6>HTML Elements and Tags</h6>
+                                        <small>20 min • Video</small>
+                                    </div>
+                                    <div class="lesson-actions">
+                                        <a href="resources.html" class="btn btn-sm btn-outline-primary">Review</a>
+                                    </div>
+                                </div>
+                                <div class="lesson-item completed">
+                                    <div class="lesson-icon"><i class="fas fa-check-circle text-success"></i></div>
+                                    <div class="lesson-info">
+                                        <h6>Forms and Input Elements</h6>
+                                        <small>25 min • Video</small>
+                                    </div>
+                                    <div class="lesson-actions">
+                                        <a href="resources.html" class="btn btn-sm btn-outline-primary">Review</a>
+                                    </div>
+                                </div>
+                                <div class="lesson-item completed">
+                                    <div class="lesson-icon"><i class="fas fa-check-circle text-success"></i></div>
+                                    <div class="lesson-info">
+                                        <h6>Semantic HTML</h6>
+                                        <small>20 min • Article</small>
+                                    </div>
+                                    <div class="lesson-actions">
+                                        <a href="resources.html" class="btn btn-sm btn-outline-primary">Review</a>
+                                    </div>
+                                </div>
+                                <div class="lesson-item completed">
+                                    <div class="lesson-icon"><i class="fas fa-check-circle text-success"></i></div>
+                                    <div class="lesson-info">
+                                        <h6>HTML Project: Personal Portfolio</h6>
+                                        <small>1 hour • Project</small>
+                                    </div>
+                                    <div class="lesson-actions">
+                                        <a href="resources.html" class="btn btn-sm btn-outline-primary">Review</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="path-module mb-4">
+                    <div class="module-header" data-bs-toggle="collapse" data-bs-target="#module2">
+                        <div class="d-flex align-items-center">
+                            <div class="module-number completed">2</div>
+                            <div class="module-info">
+                                <h5>CSS Styling</h5>
+                                <p>Learn to style and layout web pages</p>
+                            </div>
+                        </div>
+                        <div class="module-status">
+                            <span class="badge bg-success">Completed</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    <div class="collapse" id="module2">
+                        <div class="module-content">
+                            <div class="module-progress mb-3">
+                                <div class="progress">
+                                    <div class="progress-bar bg-success" style="width: 100%"></div>
+                                </div>
+                                <small class="text-muted">6/6 lessons completed</small>
+                            </div>
+                            <div class="lesson-list">
+                                <div class="lesson-item completed">
+                                    <div class="lesson-icon"><i class="fas fa-check-circle text-success"></i></div>
+                                    <div class="lesson-info">
+                                        <h6>CSS Basics and Selectors</h6>
+                                        <small>20 min • Video</small>
+                                    </div>
+                                    <div class="lesson-actions">
+                                        <a href="resources.html" class="btn btn-sm btn-outline-primary">Review</a>
+                                    </div>
+                                </div>
+                                <div class="lesson-item completed">
+                                    <div class="lesson-icon"><i class="fas fa-check-circle text-success"></i></div>
+                                    <div class="lesson-info">
+                                        <h6>Box Model and Layout</h6>
+                                        <small>25 min • Video</small>
+                                    </div>
+                                    <div class="lesson-actions">
+                                        <a href="resources.html" class="btn btn-sm btn-outline-primary">Review</a>
+                                    </div>
+                                </div>
+                                <div class="lesson-item completed">
+                                    <div class="lesson-icon"><i class="fas fa-check-circle text-success"></i></div>
+                                    <div class="lesson-info">
+                                        <h6>Flexbox</h6>
+                                        <small>30 min • Video</small>
+                                    </div>
+                                    <div class="lesson-actions">
+                                        <a href="resources.html" class="btn btn-sm btn-outline-primary">Review</a>
+                                    </div>
+                                </div>
+                                <div class="lesson-item completed">
+                                    <div class="lesson-icon"><i class="fas fa-check-circle text-success"></i></div>
+                                    <div class="lesson-info">
+                                        <h6>CSS Grid</h6>
+                                        <small>30 min • Video</small>
+                                    </div>
+                                    <div class="lesson-actions">
+                                        <a href="resources.html" class="btn btn-sm btn-outline-primary">Review</a>
+                                    </div>
+                                </div>
+                                <div class="lesson-item completed">
+                                    <div class="lesson-icon"><i class="fas fa-check-circle text-success"></i></div>
+                                    <div class="lesson-info">
+                                        <h6>Responsive Design</h6>
+                                        <small>25 min • Article</small>
+                                    </div>
+                                    <div class="lesson-actions">
+                                        <a href="resources.html" class="btn btn-sm btn-outline-primary">Review</a>
+                                    </div>
+                                </div>
+                                <div class="lesson-item completed">
+                                    <div class="lesson-icon"><i class="fas fa-check-circle text-success"></i></div>
+                                    <div class="lesson-info">
+                                        <h6>CSS Project: Responsive Landing Page</h6>
+                                        <small>1.5 hours • Project</small>
+                                    </div>
+                                    <div class="lesson-actions">
+                                        <a href="resources.html" class="btn btn-sm btn-outline-primary">Review</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="path-module mb-4">
+                    <div class="module-header" data-bs-toggle="collapse" data-bs-target="#module3">
+                        <div class="d-flex align-items-center">
+                            <div class="module-number active">3</div>
+                            <div class="module-info">
+                                <h5>JavaScript Essentials</h5>
+                                <p>Learn programming fundamentals with JavaScript</p>
+                            </div>
+                        </div>
+                        <div class="module-status">
+                            <span class="badge bg-primary">In Progress</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    <div class="collapse show" id="module3">
+                        <div class="module-content">
+                            <div class="module-progress mb-3">
+                                <div class="progress">
+                                    <div class="progress-bar bg-primary" style="width: 40%"></div>
+                                </div>
+                                <small class="text-muted">2/5 lessons completed</small>
+                            </div>
+                            <div class="lesson-list">
+                                <div class="lesson-item completed">
+                                    <div class="lesson-icon"><i class="fas fa-check-circle text-success"></i></div>
+                                    <div class="lesson-info">
+                                        <h6>Introduction to JavaScript</h6>
+                                        <small>20 min • Video</small>
+                                    </div>
+                                    <div class="lesson-actions">
+                                        <a href="resources.html" class="btn btn-sm btn-outline-primary">Review</a>
+                                    </div>
+                                </div>
+                                <div class="lesson-item completed">
+                                    <div class="lesson-icon"><i class="fas fa-check-circle text-success"></i></div>
+                                    <div class="lesson-info">
+                                        <h6>Variables and Data Types</h6>
+                                        <small>25 min • Video</small>
+                                    </div>
+                                    <div class="lesson-actions">
+                                        <a href="resources.html" class="btn btn-sm btn-outline-primary">Review</a>
+                                    </div>
+                                </div>
+                                <div class="lesson-item active">
+                                    <div class="lesson-icon"><i class="fas fa-play-circle text-primary"></i></div>
+                                    <div class="lesson-info">
+                                        <h6>Functions and Scope</h6>
+                                        <small>30 min • Video</small>
+                                    </div>
+                                    <div class="lesson-actions">
+                                        <a href="resources.html" class="btn btn-sm btn-primary">Continue</a>
+                                    </div>
+                                </div>
+                                <div class="lesson-item">
+                                    <div class="lesson-icon"><i class="fas fa-lock text-muted"></i></div>
+                                    <div class="lesson-info">
+                                        <h6>DOM Manipulation</h6>
+                                        <small>35 min • Video</small>
+                                    </div>
+                                    <div class="lesson-actions">
+                                        <button class="btn btn-sm btn-outline-secondary" disabled>Locked</button>
+                                    </div>
+                                </div>
+                                <div class="lesson-item">
+                                    <div class="lesson-icon"><i class="fas fa-lock text-muted"></i></div>
+                                    <div class="lesson-info">
+                                        <h6>JavaScript Project: Interactive Quiz App</h6>
+                                        <small>2 hours • Project</small>
+                                    </div>
+                                    <div class="lesson-actions">
+                                        <button class="btn btn-sm btn-outline-secondary" disabled>Locked</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="path-module mb-4">
+                    <div class="module-header" data-bs-toggle="collapse" data-bs-target="#module4">
+                        <div class="d-flex align-items-center">
+                            <div class="module-number">4</div>
+                            <div class="module-info">
+                                <h5>Advanced JavaScript</h5>
+                                <p>Deep dive into advanced JavaScript concepts</p>
+                            </div>
+                        </div>
+                        <div class="module-status">
+                            <span class="badge bg-secondary">Not Started</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    <div class="collapse" id="module4">
+                        <div class="module-content">
+                            <div class="module-progress mb-3">
+                                <div class="progress">
+                                    <div class="progress-bar" style="width: 0%"></div>
+                                </div>
+                                <small class="text-muted">0/5 lessons completed</small>
+                            </div>
+                            <div class="lesson-list">
+                                <div class="lesson-item">
+                                    <div class="lesson-icon"><i class="fas fa-lock text-muted"></i></div>
+                                    <div class="lesson-info">
+                                        <h6>Arrays and Objects</h6>
+                                        <small>30 min • Video</small>
+                                    </div>
+                                    <div class="lesson-actions">
+                                        <button class="btn btn-sm btn-outline-secondary" disabled>Locked</button>
+                                    </div>
+                                </div>
+                                <div class="lesson-item">
+                                    <div class="lesson-icon"><i class="fas fa-lock text-muted"></i></div>
+                                    <div class="lesson-info">
+                                        <h6>Asynchronous JavaScript</h6>
+                                        <small>35 min • Video</small>
+                                    </div>
+                                    <div class="lesson-actions">
+                                        <button class="btn btn-sm btn-outline-secondary" disabled>Locked</button>
+                                    </div>
+                                </div>
+                                <div class="lesson-item">
+                                    <div class="lesson-icon"><i class="fas fa-lock text-muted"></i></div>
+                                    <div class="lesson-info">
+                                        <h6>Error Handling</h6>
+                                        <small>20 min • Video</small>
+                                    </div>
+                                    <div class="lesson-actions">
+                                        <button class="btn btn-sm btn-outline-secondary" disabled>Locked</button>
+                                    </div>
+                                </div>
+                                <div class="lesson-item">
+                                    <div class="lesson-icon"><i class="fas fa-lock text-muted"></i></div>
+                                    <div class="lesson-info">
+                                        <h6>ES6+ Features</h6>
+                                        <small>40 min • Video</small>
+                                    </div>
+                                    <div class="lesson-actions">
+                                        <button class="btn btn-sm btn-outline-secondary" disabled>Locked</button>
+                                    </div>
+                                </div>
+                                <div class="lesson-item">
+                                    <div class="lesson-icon"><i class="fas fa-lock text-muted"></i></div>
+                                    <div class="lesson-info">
+                                        <h6>JavaScript Project: Weather App</h6>
+                                        <small>2.5 hours • Project</small>
+                                    </div>
+                                    <div class="lesson-actions">
+                                        <button class="btn btn-sm btn-outline-secondary" disabled>Locked</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="path-module mb-4">
+                    <div class="module-header" data-bs-toggle="collapse" data-bs-target="#module5">
+                        <div class="d-flex align-items-center">
+                            <div class="module-number">5</div>
+                            <div class="module-info">
+                                <h5>React Fundamentals</h5>
+                                <p>Learn to build interactive UIs with React</p>
+                            </div>
+                        </div>
+                        <div class="module-status">
+                            <span class="badge bg-secondary">Not Started</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    <div class="collapse" id="module5">
+                        <div class="module-content">
+                            <div class="module-progress mb-3">
+                                <div class="progress">
+                                    <div class="progress-bar" style="width: 0%"></div>
+                                </div>
+                                <small class="text-muted">0/6 lessons completed</small>
+                            </div>
+                            <div class="lesson-list">
+                                <div class="lesson-item">
+                                    <div class="lesson-icon"><i class="fas fa-lock text-muted"></i></div>
+                                    <div class="lesson-info">
+                                        <h6>Introduction to React</h6>
+                                        <small>25 min • Video</small>
+                                    </div>
+                                    <div class="lesson-actions">
+                                        <button class="btn btn-sm btn-outline-secondary" disabled>Locked</button>
+                                    </div>
+                                </div>
+                                <div class="lesson-item">
+                                    <div class="lesson-icon"><i class="fas fa-lock text-muted"></i></div>
+                                    <div class="lesson-info">
+                                        <h6>Components and Props</h6>
+                                        <small>30 min • Video</small>
+                                    </div>
+                                    <div class="lesson-actions">
+                                        <button class="btn btn-sm btn-outline-secondary" disabled>Locked</button>
+                                    </div>
+                                </div>
+                                <div class="lesson-item">
+                                    <div class="lesson-icon"><i class="fas fa-lock text-muted"></i></div>
+                                    <div class="lesson-info">
+                                        <h6>State and Lifecycle</h6>
+                                        <small>35 min • Video</small>
+                                    </div>
+                                    <div class="lesson-actions">
+                                        <button class="btn btn-sm btn-outline-secondary" disabled>Locked</button>
+                                    </div>
+                                </div>
+                                <div class="lesson-item">
+                                    <div class="lesson-icon"><i class="fas fa-lock text-muted"></i></div>
+                                    <div class="lesson-info">
+                                        <h6>Handling Events</h6>
+                                        <small>25 min • Video</small>
+                                    </div>
+                                    <div class="lesson-actions">
+                                        <button class="btn btn-sm btn-outline-secondary" disabled>Locked</button>
+                                    </div>
+                                </div>
+                                <div class="lesson-item">
+                                    <div class="lesson-icon"><i class="fas fa-lock text-muted"></i></div>
+                                    <div class="lesson-info">
+                                        <h6>React Hooks</h6>
+                                        <small>40 min • Video</small>
+                                    </div>
+                                    <div class="lesson-actions">
+                                        <button class="btn btn-sm btn-outline-secondary" disabled>Locked</button>
+                                    </div>
+                                </div>
+                                <div class="lesson-item">
+                                    <div class="lesson-icon"><i class="fas fa-lock text-muted"></i></div>
+                                    <div class="lesson-info">
+                                        <h6>React Project: Task Manager App</h6>
+                                        <small>3 hours • Project</small>
+                                    </div>
+                                    <div class="lesson-actions">
+                                        <button class="btn btn-sm btn-outline-secondary" disabled>Locked</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional modules would continue here -->
+            </div>
+
+            <!-- Generate New Path Button -->
+            <div class="text-center mt-4 mb-5">
+                <button class="btn btn-outline-primary" id="generate-new-path">
+                    <i class="fas fa-magic me-2"></i>Generate New Learning Path
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/learning-path.js"></script>
+</body>
+</html>

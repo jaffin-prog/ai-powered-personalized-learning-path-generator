@@ -1,0 +1,15 @@
+/* login.css & register.css */
+.login-container, .register-container {
+    min-height: 100vh; background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+    display: flex; align-items: center; justify-content: center; padding: 20px;
+}
+.login-card, .register-card {
+    background: var(--white); border-radius: 20px; padding: 40px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3); width: 100%;
+}
+.logo { font-size: 1.5rem; font-weight: bold; color: var(--primary); text-decoration: none; }
+.divider { display: flex; align-items: center; text-align: center; color: var(--text-muted); }
+.divider::before, .divider::after { content: ""; flex: 1; border-bottom: 1px solid #dee2e6; }
+.divider span { padding: 0 15px; font-size: 0.9rem; }
+.forgot-password { font-size: 0.9rem; }
+.input-group-text { background: #f8fafc; }

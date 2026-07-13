@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - LearnPath AI</title>
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="index.html" class="logo"><i class="fas fa-brain me-2"></i>LearnPath AI</a>
+            <button class="btn btn-link text-white sidebar-close d-lg-none" id="sidebar-close"><i class="fas fa-times"></i></button>
+        </div>
+        <nav class="sidebar-nav">
+            <ul class="nav flex-column">
+                <li class="nav-item"><a class="nav-link" href="dashboard.html"><i class="fas fa-tachometer-alt me-2"></i>Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" href="profile.html"><i class="fas fa-user me-2"></i>Profile</a></li>
+                <li class="nav-item"><a class="nav-link active" href="admin.html"><i class="fas fa-shield-alt me-2"></i>Admin Panel</a></li>
+                <li class="nav-item"><a class="nav-link" href="settings.html"><i class="fas fa-cog me-2"></i>Settings</a></li>
+                <li class="nav-item mt-auto"><a class="nav-link" href="#" id="logout-btn"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <div class="main-content" id="main-content">
+        <nav class="top-navbar">
+            <div class="d-flex align-items-center">
+                <button class="btn btn-link text-dark me-3 d-lg-none" id="sidebar-toggle"><i class="fas fa-bars"></i></button>
+                <h4 class="mb-0">Admin Dashboard</h4>
+            </div>
+            <div class="d-flex align-items-center">
+                <div class="theme-toggle me-3"><i class="fas fa-moon" id="theme-icon"></i></div>
+                <div class="user-dropdown">
+                    <div class="dropdown">
+                        <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle" id="userDropdown" data-bs-toggle="dropdown">
+                            <div class="user-avatar me-2"><i class="fas fa-user-shield"></i></div>
+                            <span class="d-none d-md-inline" id="user-name">Admin</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#" id="logout-dropdown">Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <div class="content-container">
+            <!-- Stats -->
+            <div class="row mb-4">
+                <div class="col-md-3 mb-3"><div class="stat-card"><div class="stat-icon bg-primary"><i class="fas fa-users"></i></div><div class="stat-info"><h3 id="total-students">0</h3><p>Total Students</p></div></div></div>
+                <div class="col-md-3 mb-3"><div class="stat-card"><div class="stat-icon bg-success"><i class="fas fa-user-check"></i></div><div class="stat-info"><h3 id="active-users">0</h3><p>Active Users</p></div></div></div>
+                <div class="col-md-3 mb-3"><div class="stat-card"><div class="stat-icon bg-warning"><i class="fas fa-book"></i></div><div class="stat-info"><h3 id="total-resources">0</h3><p>Total Resources</p></div></div></div>
+                <div class="col-md-3 mb-3"><div class="stat-card"><div class="stat-icon bg-info"><i class="fas fa-clipboard-list"></i></div><div class="stat-info"><h3 id="assessments-done">0</h3><p>Assessments Done</p></div></div></div>
+            </div>
+
+            <div class="row mb-4">
+                <div class="col-md-8 mb-3">
+                    <div class="card dashboard-card">
+                        <div class="card-header"><h5 class="mb-0">User Registrations (Last 7 Days)</h5></div>
+                        <div class="card-body"><canvas id="adminUserChart" height="250"></canvas></div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card dashboard-card">
+                        <div class="card-header"><h5 class="mb-0">Resource Distribution</h5></div>
+                        <div class="card-body"><canvas id="adminResChart" height="250"></canvas></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Manage Students -->
+            <div class="card dashboard-card mb-4">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Manage Students</h5>
+                    <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#studentModal" onclick="openStudentModal('add')"><i class="fas fa-plus me-1"></i>Add Student</button>
+                </div>
+                <div class="card-body">
+                    <input type="text" class="form-control mb-3" id="search-students" placeholder="Search students...">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Actions</th></tr></thead>
+                            <tbody id="students-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Manage Resources -->
+            <div class="card dashboard-card mb-4">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Manage Resources</h5>
+                    <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#resourceModal" onclick="openResourceModal('add')"><i class="fas fa-plus me-1"></i>Add Resource</button>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead><tr><th>Title</th><th>Category</th><th>Type</th><th>Actions</th></tr></thead>
+                            <tbody id="resources-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Student Modal -->
+    <div class="modal fade" id="studentModal" tabindex="-1"><div class="modal-dialog"><div class="modal-content">
+        <div class="modal-header"><h5 class="modal-title" id="studentModalTitle">Add Student</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body">
+            <form id="student-form"><input type="hidden" id="student-id">
+                <div class="mb-3"><label class="form-label">Name</label><input type="text" class="form-control" id="s-name" required></div>
+                <div class="mb-3"><label class="form-label">Email</label><input type="email" class="form-control" id="s-email" required></div>
+                <div class="mb-3"><label class="form-label">Password</label><input type="password" class="form-control" id="s-password" required></div>
+            </form>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button><button type="button" class="btn btn-primary" onclick="saveStudent()">Save</button></div>
+    </div></div></div>
+
+    <!-- Resource Modal -->
+    <div class="modal fade" id="resourceModal" tabindex="-1"><div class="modal-dialog"><div class="modal-content">
+        <div class="modal-header"><h5 class="modal-title" id="resourceModalTitle">Add Resource</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body">
+            <form id="resource-form"><input type="hidden" id="resource-id">
+                <div class="mb-3"><label class="form-label">Title</label><input type="text" class="form-control" id="r-title" required></div>
+                <div class="mb-3"><label class="form-label">Category</label><select class="form-select" id="r-category" required><option>HTML</option><option>CSS</option><option>JavaScript</option><option>React</option><option>Node.js</option></select></div>
+                <div class="mb-3"><label class="form-label">Type</label><select class="form-select" id="r-type" required><option>Video</option><option>Article</option><option>Tutorial</option><option>PDF</option></select></div>
+                <div class="mb-3"><label class="form-label">Difficulty</label><select class="form-select" id="r-difficulty" required><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div>
+            </form>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button><button type="button" class="btn btn-primary" onclick="saveResource()">Save</button></div>
+    </div></div></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
